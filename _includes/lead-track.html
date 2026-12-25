@@ -1,4 +1,4 @@
-<!-- 상담 폼 유입 추적: 최초 유입(랜딩·외부 리퍼러·UTM)을 30일간 기억하고, 제출 시 현재·직전 페이지와 함께 보냄 -->
+<!-- 상담 폼 유입 추적: 최초 유입(랜딩·외부 리퍼러·검색어·UTM)을 30일간 기억하고(UTM 링크로 다시 오면 갱신), 제출 시 현재·직전 페이지와 함께 보냄 -->
 <script>
 (function () {
   var KEY = 'ks_first_touch', TTL = 30 * 864e5;
@@ -9,13 +9,27 @@
   try { var r = document.referrer && new URL(document.referrer); if (r && r.hostname === location.hostname) prev = decodeURI(r.pathname); } catch (e) {}
   var ft = null;
   try { ft = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-  if (!ft || !ft.ts || Date.now() - ft.ts > TTL) {
-    var q = new URLSearchParams(location.search), ref = '';
-    try { if (document.referrer && new URL(document.referrer).hostname !== location.hostname) ref = document.referrer; } catch (e) {}
+  /* 광고 링크(utm_source)로 다시 들어오면 그 방문을 새 유입으로 기록 */
+  var hasUtm = false;
+  try { hasUtm = !!new URLSearchParams(location.search).get('utm_source'); } catch (e) {}
+  if (!ft || !ft.ts || Date.now() - ft.ts > TTL || hasUtm) {
+    var q = new URLSearchParams(location.search), ref = '', kw = '';
+    try {
+      if (document.referrer) {
+        var ru = new URL(document.referrer);
+        if (ru.hostname !== location.hostname) {
+          ref = document.referrer;
+          /* 검색어: 검색엔진이 리퍼러 주소에 남겨 줄 때만 잡힘 (구글은 안 남김, 네이버·다음은 가끔) */
+          var sp = ru.searchParams;
+          kw = sp.get('query') || sp.get('q') || sp.get('keyword') || sp.get('wd') || '';
+        }
+      }
+    } catch (e) {}
     ft = {
       ts: Date.now(),
       landing: cut(path(), 300),
       referrer: cut(ref, 300),
+      keyword: cut(kw, 100),
       utm_source: cut(q.get('utm_source'), 100),
       utm_medium: cut(q.get('utm_medium'), 100),
       utm_campaign: cut(q.get('utm_campaign'), 100),
@@ -33,6 +47,7 @@
       landingPage: ft.landing,
       firstReferrer: ft.referrer,
       firstVisit: new Date(ft.ts).toISOString(),
+      searchKeyword: ft.keyword || "",
       utmSource: ft.utm_source, utmMedium: ft.utm_medium, utmCampaign: ft.utm_campaign,
       utmTerm: ft.utm_term, utmContent: ft.utm_content
     };

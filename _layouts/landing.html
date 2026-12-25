@@ -750,8 +750,9 @@
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action:'write', category:cat, name:name, phone:phone,
-          debt:debt, time:time, password:pw, title:title, content:body })
+        body: JSON.stringify((function (d) { return window.ksLeadMeta ? ksLeadMeta(d) : d; })(
+          { action:'write', category:cat, name:name, phone:phone,
+          debt:debt, time:time, password:pw, title:title, content:body }))
       }).then(function() {
         iqpWriteSuccess();
       }).catch(function() {

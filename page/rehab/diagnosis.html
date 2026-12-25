@@ -729,6 +729,7 @@ function submitLead(e){
     formType:'main',
     source:'진단_상담신청'
   });
+  if(window.ksLeadMeta)ksLeadMeta(params);
   if(FORM_ENDPOINT){
     fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:params})
       .then(function(){showSuccess()})
@@ -760,6 +761,7 @@ function submitFloatForm(e){
     formType:'float',
     source:'진단_플로팅'
   });
+  if(window.ksLeadMeta)ksLeadMeta(params);
   if(FORM_ENDPOINT){
     fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',body:params}).catch(function(){});
   }

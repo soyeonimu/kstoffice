@@ -1,8 +1,8 @@
-﻿---
+---
 layout: board-post
 permalink: /board/hwaseong-rehab-court/
 title: "화성 개인회생 어디서 신청하나요? 집은 동탄, 직장은 서울이라면"
-date: '2026-12-28'
+date: '2026-12-28 00:30:00 +0900'
 image: /assets/img/board/hwaseong-rehab-court.png
 category: 개인회생
 description: "화성시 주소로 개인회생을 신청할 때 관할하는 수원회생법원과 직장 소재지도 살펴볼 수 있는 경우를 정리했습니다. 최근 이사했거나 본사와 근무지가 다를 때 확인할 자료도 소개합니다."

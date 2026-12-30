@@ -58,6 +58,12 @@ SEO helpers:
 }
 </script>
 
+{%- comment -%} 본문 '자주 묻는 질문' → FAQPage. 데이터는 scripts/build_faq_data.py 가 생성 {%- endcomment -%}
+{%- assign faq_items = site.data.faq[page.path] -%}
+{%- if faq_items -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for item in faq_items -%}{"@type":"Question","name":{{ item.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ item.a | jsonify }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
+{%- endif -%}
+
 <style>
   /* 1. 헤더와 절대 겹치지 않게 하는 핵심 설정 */
   .article-view-wrapper {
@@ -316,7 +322,7 @@ SEO helpers:
     {% endif %}
 
     <footer class="article-footer">
-      <a href="/board" class="btn-go-list" aria-label="게시글 목록으로 이동">
+      <a href="/board/" class="btn-go-list" aria-label="게시글 목록으로 이동">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <line x1="19" y1="12" x2="5" y2="12"></line>
           <polyline points="12 19 5 12 12 5"></polyline>

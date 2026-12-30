@@ -39,3 +39,18 @@ img_opt:
     - mortgage-cancellation-self
     - self-registration-guide
     - unpaid-loan-fraud-vs-civil
+
+# 사이트맵에서 뺄 내부 파일(색인 대상 아님). 정적 파일이라 front matter 대신 defaults로 지정
+defaults:
+  - scope:
+      path: "googlea57acaa1c3e06ddd.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "tools"
+    values:
+      sitemap: false
+  - scope:
+      path: "page/reports.html"
+    values:
+      sitemap: false

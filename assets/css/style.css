@@ -1315,3 +1315,7 @@ details[open] .leaders-plus-icon::before, details[open] .leaders-plus-icon::afte
 .article-body .key-num{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
 .article-body .key-num>div{flex:1 1 150px;text-align:center;background:#0a3871;color:#fff;border-radius:14px;padding:16px 10px}
 .article-body .key-num>div b{display:block;font-size:1.6em;color:#E2C28D}
+
+/* 키워드 허브 페이지 (2026-12-30) */
+.leaders-title .h1-kw{display:inline-block;font-size:.62em;letter-spacing:-.01em;color:#C9A24E;margin-bottom:6px}
+.page-updated{text-align:center;color:#8a8f98;font-size:13px;margin:28px 0 8px}

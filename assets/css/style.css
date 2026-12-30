@@ -1319,3 +1319,8 @@ details[open] .leaders-plus-icon::before, details[open] .leaders-plus-icon::afte
 /* 키워드 허브 페이지 (2026-12-30) */
 .leaders-title .h1-kw{display:inline-block;font-size:.62em;letter-spacing:-.01em;color:#C9A24E;margin-bottom:6px}
 .page-updated{text-align:center;color:#8a8f98;font-size:13px;margin:28px 0 8px}
+
+/* 확신 한 줄 강조 (2026-12-30): <p class="conviction">…<b>강조</b>…</p> */
+.conviction{font-family:'Nanum Myeongjo',serif;font-size:1.32em;font-weight:800;line-height:1.65;color:#1B2A4A;border-left:4px solid #C9A24E;padding:8px 0 8px 18px;margin:30px 0;letter-spacing:-.01em;word-break:keep-all}
+.conviction b,.conviction strong{background:linear-gradient(transparent 62%,rgba(201,162,78,.35) 62%);font-weight:800}
+.conviction-big{font-family:'Nanum Myeongjo',serif;font-size:1.7em;font-weight:800;line-height:1.5;color:#1B2A4A;text-align:center;margin:40px 0;word-break:keep-all}

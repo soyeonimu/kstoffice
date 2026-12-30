@@ -1,0 +1,35 @@
+{%- comment -%}
+키워드 허브 페이지용 네이버 캐러셀(ItemList/ListItem) 구조화 데이터.
+board-cards.html과 같은 조건(group·kw·limit)으로 같은 글을 골라 JSON-LD로 출력한다(화면에는 안 보임).
+사용법: {% include board-itemlist.html group="개인회생·파산" kw="수원 개인" limit=9 name="수원개인회생" %}
+{%- endcomment -%}
+{%- assign _group = include.group | default: 'all' -%}
+{%- assign _limit = include.limit | default: 0 -%}
+{%- assign _posts = site.board | sort: 'date' | reverse -%}
+{%- assign _count = 0 -%}
+{%- capture _items -%}
+{%- for post in _posts -%}
+  {%- if include.kw -%}{%- unless post.title contains include.kw -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+  {%- assign c = post.category | first | default: post.category -%}
+  {%- assign g = '기타' -%}
+  {%- if c contains '음주' -%}{%- assign g = '음주운전' -%}
+  {%- elsif c contains '고소' -%}{%- assign g = '고소장' -%}
+  {%- elsif c contains '형사' or c contains '진술' or c contains '탄원' or c contains '반성' -%}{%- assign g = '형사' -%}
+  {%- elsif c contains '개인회생' or c contains '파산' or c contains '워크아웃' -%}{%- assign g = '개인회생·파산' -%}
+  {%- elsif c contains '국제이혼' -%}{%- assign g = '국제이혼' -%}
+  {%- elsif c contains '등기' or c contains '상속' or c contains '부동산' -%}{%- assign g = '등기·상속' -%}
+  {%- elsif c contains '민사' -%}{%- assign g = '민사' -%}
+  {%- endif -%}
+  {%- if _group == 'all' or g == _group -%}
+    {%- if _limit == 0 or _count < _limit -%}
+      {%- assign _count = _count | plus: 1 -%}
+      {%- capture _img -%}{% include board-thumb.html p=post %}{%- endcapture -%}
+      {%- if _count > 1 -%},{%- endif -%}
+      {"@type":"ListItem","position":{{ _count }},"item":{"@type":"Article","name":{{ post.title | jsonify }},"url":{{ post.url | absolute_url | jsonify }},"image":{{ _img | strip | absolute_url | jsonify }}}}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if _count > 1 -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":{{ include.name | default: page.title | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"itemListElement":[{{ _items }}]}</script>
+{%- endif -%}

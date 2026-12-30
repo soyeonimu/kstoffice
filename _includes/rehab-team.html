@@ -1,0 +1,25 @@
+{%- comment -%}
+개인회생 지역 페이지용 '법무사 삼인방' 소개 블록 (메인 화면과 같은 사진·문구).
+사용법: {% include rehab-team.html area="수원" %}
+{%- endcomment -%}
+<section class="rt-wrap js-reveal" aria-label="{{ include.area }}개인회생 담당 법무사">
+  <p class="rt-head">{{ include.area }}개인회생, 이 세 사람이 직접 맡습니다</p>
+  <div class="rt-team">
+    <div class="rt-mem"><img src="{{ '/assets/img/kim.png' | relative_url }}" alt="{{ include.area }}개인회생 담당 법무사 김성태" loading="lazy"><span class="nm">김성태</span><span class="ro">대표 법무사</span></div>
+    <div class="rt-mem"><img src="{{ '/assets/img/park.png' | relative_url }}" alt="{{ include.area }}개인회생 담당 법무사 박인복" loading="lazy"><span class="nm">박인복</span><span class="ro">대표 법무사</span></div>
+    <div class="rt-mem"><img src="{{ '/assets/img/lee.png' | relative_url }}" alt="{{ include.area }}개인회생 담당 법무사 이현구" loading="lazy"><span class="nm">이현구</span><span class="ro">대표 법무사</span></div>
+  </div>
+  <p class="rt-label">수원지방검찰청 실무 출신 · 1992년 동기 입직 · <a href="/team">법무사 소개 보기</a></p>
+</section>
+<style>
+.rt-wrap{max-width:680px;margin:34px auto 0;text-align:center}
+.rt-head{font-weight:800;color:#1B2A4A;font-size:17px;margin:0 0 14px}
+.rt-team{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rt-mem{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid #e8ecf1;border-radius:16px;padding:18px 10px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.rt-mem img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:top center;background:#16273f}
+.rt-mem .nm{font-size:16px;font-weight:800;color:#0f172a}
+.rt-mem .ro{font-size:12.5px;color:#64748b}
+.rt-label{margin:12px 0 0;font-size:13.5px;color:#8a6a2f;font-weight:700}
+.rt-label a{color:#1B2A4A}
+@media(max-width:480px){.rt-mem img{width:68px;height:68px}.rt-mem{padding:14px 6px}}
+</style>

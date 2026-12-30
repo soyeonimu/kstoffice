@@ -5,6 +5,7 @@ board.html의 .post-card 마크업을 그대로 재사용한다.
 파라미터
   include.group : 정규화 그룹명(예: '개인회생·파산'). 없거나 'all' 이면 전체.
   include.limit : 렌더할 최대 개수. 없거나 0 이면 전체.
+  include.kw    : (선택) 제목에 이 말이 든 글만. 예: kw="수원"
 
 분류 매핑은 page/board.html과 100% 동일:
   음주→음주운전 / 고소→고소장 / 형사→형사 / 개인회생·파산·워크아웃→개인회생·파산 /
@@ -28,6 +29,7 @@ board.html의 .post-card 마크업을 그대로 재사용한다.
   {%- elsif c contains '등기' or c contains '상속' or c contains '부동산' -%}{%- assign g = '등기·상속' -%}
   {%- elsif c contains '민사' -%}{%- assign g = '민사' -%}
   {%- endif -%}
+  {%- if include.kw -%}{%- unless post.title contains include.kw -%}{%- continue -%}{%- endunless -%}{%- endif -%}
   {%- if _group == 'all' or g == _group -%}
     {%- if _limit == 0 or _count < _limit -%}
       {%- assign _count = _count | plus: 1 -%}

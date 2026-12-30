@@ -10,6 +10,8 @@ sitemap.xml을 읽어 최근에 추가/수정된 페이지 URL을 구글 Indexin
   SUBMIT_MODE   : 'recent'(기본) = 최근 N일 내 변경분만 / 'all' = 사이트맵 전체
   RECENT_DAYS   : recent 모드에서 며칠 이내를 '최근'으로 볼지 (기본 3)
   MAX_URLS      : 한 번에 제출할 최대 URL 수 (기본 180, API 일일 한도 200 고려)
+  STATE_FILE    : 이미 제출한 URL과 그때의 lastmod 기록(JSON). 같은 글을 push마다 다시 보내
+                  일일 한도(200)를 다 써버리는 문제를 막는다. 워크플로에서 actions/cache로 보존.
 """
 
 import gzip
@@ -158,6 +160,20 @@ def main():
             print("[warn] 사이트맵에 lastmod가 없어 '최근 변경분'을 판별할 수 없습니다.")
             print("[warn] 워크플로를 수동 실행할 때 mode=all 로 한 번 제출하거나, 사이트맵에 lastmod를 추가하세요.")
 
+    # 이미 같은 lastmod로 제출한 URL은 건너뛴다(push가 여러 번이어도 한 번만 제출)
+    state_file = os.environ.get("STATE_FILE", "")
+    state = {}
+    if state_file and os.path.exists(state_file):
+        try:
+            state = json.load(open(state_file, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            state = {}
+    lm_of = {u: (lm.isoformat() if lm else "") for u, lm in all_urls}
+    if mode != "all":
+        before = len(targets)
+        targets = [u for u in targets if state.get(u) != lm_of.get(u, "")]
+        print(f"[info] 이미 제출한 {before - len(targets)}개 제외")
+
     targets = targets[:max_urls]
     print(f"[info] 제출 대상 {len(targets)}개")
     if not targets:
@@ -165,17 +181,30 @@ def main():
         return
 
     token = get_credentials().token
-    ok, fail = 0, 0
+    ok, fail, quota_hit = 0, 0, False
     for u in targets:
         success, msg = submit(u, token)
         if success:
             ok += 1
+            state[u] = lm_of.get(u, "")
             print(f"  [OK]  {u}")
+        elif msg.startswith("429"):
+            # 일일 한도 초과: 남은 URL은 다음 실행(매일 09:00 KST)에 다시 시도
+            quota_hit = True
+            print(f"  [QUOTA] 일일 한도 초과 — 남은 {len(targets) - ok - fail}개는 다음 실행에 제출")
+            break
         else:
             fail += 1
             print(f"  [FAIL] {u} -> {msg}")
 
-    print(f"[done] 성공 {ok}, 실패 {fail}")
+    if state_file:
+        with open(state_file, "w", encoding="utf-8") as f:
+            json.dump(state, f, ensure_ascii=False)
+
+    print(f"[done] 성공 {ok}, 실패 {fail}" + (", 한도 초과로 중단" if quota_hit else ""))
+    if quota_hit:
+        print("::warning::Google Indexing API 일일 한도 초과. 남은 URL은 다음 실행에 제출됩니다.")
+        return
     if fail and ok == 0:
         sys.exit(1)
 

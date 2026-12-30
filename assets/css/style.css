@@ -1298,3 +1298,29 @@ details[open] .leaders-plus-icon::before, details[open] .leaders-plus-icon::afte
 
 /* 갤러리 마퀴: 화면 밖일 때 정지(JS IntersectionObserver가 .is-offscreen 토글) */
 .gal-track.is-offscreen, .sq-track.is-offscreen { animation-play-state: paused; }
+
+/* ===== 게시글 본문 도식 컴포넌트 (이미지 대신 CSS) ===== */
+.article-body .info-box{background:#F9F6F0;border-left:5px solid #C9A24E;border-radius:12px;padding:18px 22px;margin:24px 0}
+.article-body .info-box strong:first-child{display:block;color:#0a3871;margin-bottom:6px}
+.article-body .warn-box{background:#fff5f5;border-left:5px solid #e11d48;border-radius:12px;padding:18px 22px;margin:24px 0}
+.article-body .step-list{counter-reset:st;list-style:none;padding:0;margin:24px 0}
+.article-body .step-list>li{counter-increment:st;position:relative;padding:14px 16px 14px 60px;margin-bottom:10px;background:#fff;border:1px solid #e2e8f0;border-radius:12px}
+.article-body .step-list>li::before{content:counter(st);position:absolute;left:16px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#0a3871;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.article-body .compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:24px 0}
+.article-body .compare-grid>div{border:1px solid #e2e8f0;border-radius:14px;padding:18px;background:#fff}
+.article-body .compare-grid>div>strong:first-child{display:block;font-size:1.05em;color:#0a3871;margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid #E2C28D}
+.article-body .checklist{list-style:none;padding:18px 22px;margin:24px 0;background:#F9F6F0;border-radius:14px}
+.article-body .checklist>li{padding:6px 0 6px 30px;position:relative}
+.article-body .checklist>li::before{content:"✓";position:absolute;left:4px;color:#C9A24E;font-weight:800}
+.article-body .key-num{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.article-body .key-num>div{flex:1 1 150px;text-align:center;background:#0a3871;color:#fff;border-radius:14px;padding:16px 10px}
+.article-body .key-num>div b{display:block;font-size:1.6em;color:#E2C28D}
+
+/* 키워드 허브 페이지 (2026-12-30) */
+.leaders-title .h1-kw{display:inline-block;font-size:.62em;letter-spacing:-.01em;color:#C9A24E;margin-bottom:6px}
+.page-updated{text-align:center;color:#8a8f98;font-size:13px;margin:28px 0 8px}
+
+/* 확신 한 줄 강조 (2026-12-30): <p class="conviction">…<b>강조</b>…</p> */
+.conviction{font-family:'Nanum Myeongjo',serif;font-size:1.32em;font-weight:800;line-height:1.65;color:#1B2A4A;border-left:4px solid #C9A24E;padding:8px 0 8px 18px;margin:30px 0;letter-spacing:-.01em;word-break:keep-all}
+.conviction b,.conviction strong{background:linear-gradient(transparent 62%,rgba(201,162,78,.35) 62%);font-weight:800}
+.conviction-big{font-family:'Nanum Myeongjo',serif;font-size:1.7em;font-weight:800;line-height:1.5;color:#1B2A4A;text-align:center;margin:40px 0;word-break:keep-all}

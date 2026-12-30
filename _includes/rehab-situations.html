@@ -1,0 +1,48 @@
+{%- comment -%}
+개인회생 지역 페이지 첫 화면 '내 상황 고르기' 3버튼 (누르면 짧은 답 + 준비 서류 + 전화·카톡).
+사용법: {% include rehab-situations.html area="수원" %}
+{%- endcomment -%}
+<section class="rs-wrap" aria-label="{{ include.area }}개인회생 상황별 바로 답">
+  <p class="rs-head">지금 내 상황을 눌러 보세요</p>
+  <details class="rs-item">
+    <summary>급여가 압류됐어요</summary>
+    <div class="rs-body">
+      <p>개인회생을 신청하면서 <b>금지명령·중지명령</b>을 함께 신청하면, 법원 결정 이후 새 압류와 진행 중인 압류 절차를 멈출 수 있습니다. 개시결정으로 절차가 중지되고, 변제계획이 인가되면 기존 압류는 효력을 잃습니다. 급여 중 월 250만 원까지는 원칙적으로 처음부터 압류가 금지됩니다.</p>
+      <p class="rs-docs"><b>먼저 챙길 서류</b> · 압류 결정문(채권압류 및 추심명령) · 최근 3개월 급여명세서</p>
+    </div>
+  </details>
+  <details class="rs-item">
+    <summary>월 변제금이 궁금해요</summary>
+    <div class="rs-body">
+      <p>월 변제금은 빚 액수가 아니라 <b>월 소득에서 가구 생계비를 뺀 금액</b>을 기준으로 정해지고, 보통 3년(36개월) 동안 냅니다(청산가치 등 예외 시 최대 5년). 생계비는 기준 중위소득의 60% 안팎이 기준이 되며, 2027년 1인 가구는 약 164만 원입니다. 부양가족이 많을수록 변제금은 줄어듭니다.</p>
+      <p class="rs-docs"><b>먼저 챙길 서류</b> · 소득 증빙(급여명세서·원천징수영수증) · 가족관계증명서</p>
+    </div>
+  </details>
+  <details class="rs-item">
+    <summary>보정 요청을 받았어요</summary>
+    <div class="rs-body">
+      <p>보정권고는 기각 통보가 아니라 <b>자료를 더 내 달라는 요청</b>입니다. 정해진 기한 안에 요청 항목별로 자료와 설명서를 내면 되고, 자료 발급이 늦어지면 기한 연장을 신청할 수 있습니다. 기한을 넘기면 불리할 수 있으니 받은 날 바로 확인하세요.</p>
+      <p class="rs-docs"><b>먼저 챙길 서류</b> · 받은 보정권고서 · 요청된 거래내역·증빙</p>
+    </div>
+  </details>
+  <div class="rs-cta">
+    <a href="tel:0312256885" class="rs-btn rs-call">수원 사무소 전화 031-225-6885</a>
+    <a href="https://pf.kakao.com/_xmkRSG/chat" target="_blank" rel="noopener" class="rs-btn rs-kakao">카카오톡 상담</a>
+  </div>
+</section>
+<style>
+.rs-wrap{max-width:720px;margin:26px auto 0;text-align:left}
+.rs-head{text-align:center;font-weight:800;color:#1B2A4A;margin:0 0 12px;font-size:16px}
+.rs-item{background:#fff;border:1px solid #e6e1d6;border-radius:14px;margin:0 0 10px;box-shadow:0 2px 8px rgba(27,42,74,.06)}
+.rs-item summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:800;color:#1B2A4A;font-size:16px;position:relative}
+.rs-item summary::-webkit-details-marker{display:none}
+.rs-item summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:22px;color:#C9A24E}
+.rs-item[open] summary::after{content:"−"}
+.rs-body{padding:0 18px 16px;font-size:15px;line-height:1.75;color:#333}
+.rs-body p{margin:0 0 8px}
+.rs-docs{background:#F9F6F0;border-left:4px solid #C9A24E;border-radius:8px;padding:8px 12px;font-size:14px}
+.rs-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.rs-btn{display:inline-block;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px}
+.rs-call{background:#1B2A4A;color:#fff}
+.rs-kakao{background:#FEE500;color:#191919}
+</style>

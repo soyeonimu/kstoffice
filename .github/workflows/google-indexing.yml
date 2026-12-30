@@ -36,6 +36,13 @@ jobs:
       - name: 의존성 설치
         run: pip install --quiet google-auth requests
 
+      - name: 제출 기록 불러오기
+        uses: actions/cache/restore@v4
+        with:
+          path: .index-state.json
+          key: index-state-${{ github.run_id }}
+          restore-keys: index-state-
+
       - name: 색인 요청 실행
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
@@ -43,4 +50,13 @@ jobs:
           SUBMIT_MODE: ${{ github.event.inputs.mode || 'recent' }}
           RECENT_DAYS: "3"
           MAX_URLS: "180"
+          STATE_FILE: ".index-state.json"
         run: python scripts/submit_to_index.py
+
+      - name: 제출 기록 저장
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .index-state.json
+          key: index-state-${{ github.run_id }}

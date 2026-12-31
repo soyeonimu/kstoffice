@@ -114,11 +114,11 @@ permalink: /rehab/calculator/
       <div class="lsc-example js-reveal">
         <div class="lsc-ex">
           <span class="lsc-ex-q">소득 300만 · 1인 가구</span>
-          <span class="lsc-ex-a">생계비 약 144만 → 가용소득 <b>약 156만</b></span>
+          <span class="lsc-ex-a">생계비 약 164만 → 가용소득 <b>약 136만</b></span>
         </div>
         <div class="lsc-ex">
           <span class="lsc-ex-q">소득 300만 · 4인 가구</span>
-          <span class="lsc-ex-a">생계비 약 366만 → 가용소득 <b>0 (변제금 낮음)</b></span>
+          <span class="lsc-ex-a">생계비 약 416만 → 가용소득 <b>0 (변제금 낮음)</b></span>
         </div>
         <div class="lsc-ex">
           <span class="lsc-ex-q">재산(청산가치)이 큰 경우</span>
@@ -189,8 +189,8 @@ permalink: /rehab/calculator/
 <script>
 (function(){
   function el(id){return document.getElementById(id);}
-  // 2025년 기준중위소득 60% (월, 원) — 가구원 수별 생계비 개략치
-  var LIVING=[0,1435208,2359595,3015212,3658664,4264915,4838883,5405794,5972705];
+  // 2027년 기준중위소득 60% (월, 원) — 보건복지부 고시 제2026-157호, 8인은 고시 산식
+  var LIVING=[0,1641625,2688387,3430855,4157931,4837811,5477521,6091599,6705677];
   var won=function(n){return Math.round(n).toLocaleString();};
   var man=function(won){return Math.round(won/10000);};
   var state={income:300,household:1,asset:null,months:36};
